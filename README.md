@@ -1,24 +1,15 @@
 <div align="center">
 
-<br />
+<br /> fox core 
 
-```
-  ███████╗ ██████╗ ██╗  ██╗
-  ██╔════╝██╔═══██╗╚██╗██╔╝
-  █████╗  ██║   ██║ ╚███╔╝
-  ██╔══╝  ██║   ██║ ██╔██╗
-  ██║     ╚██████╔╝██╔╝ ██╗
-  ╚═╝      ╚═════╝ ╚═╝  ╚═╝
-```
-
-### Операционная система на Zig. С нуля. Без магии.
+### ядро на C + Assembly. С нуля. Без магии.
 
 <br />
 
-[![zig](https://img.shields.io/badge/zig-0.13-f7a41d?style=for-the-badge&logo=zig&logoColor=white)](https://ziglang.org)
+[![c](https://img.shields.io/badge/C-kernel-blue?style=for-the-badge&logo=c)](#)
+[![asm](https://img.shields.io/badge/Assembly-x86-red?style=for-the-badge)](#)
 [![license](https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge)](LICENSE)
-[![qemu](https://img.shields.io/badge/qemu-tested-31a8ff?style=for-the-badge)](https://qemu.org)
-[![discord](https://img.shields.io/badge/discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ТВОЯ_ССЫЛКА)
+[![hardware](https://img.shields.io/badge/runs-on-real-hardware-black?style=for-the-badge)](#)
 
 <br />
 
@@ -28,97 +19,37 @@
 
 ---
 
-## Зачем
+# Зачем
 
-Большинство ОС-туториалов показывают «Hello World» и исчезают.  
-**FoxOS** — попытка пройти весь путь открыто: от первого пикселя до своего шелла.
+Большинство ОС-туториалов заканчиваются на `Hello World`.
 
-> *«Если ты не понимаешь, как работает твоя ОС — ты не владеешь своим компьютером.»*
+**FoxOS Kernel** — это попытка пройти весь путь создания ядра:
+от загрузки процессора до собственного шелла.
+
+> *«Понять компьютер — значит понять каждый слой между железом и программой.»*
 
 ---
 
-## Что уже есть
+# Что уже есть
 
 | Модуль | Статус | Описание |
 |:---|:---:|:---|
-| `vga` | ✅ | Текстовый режим 80×25, цвета, скролл |
-| `keyboard` | ✅ | PS/2, скан-коды, раскладка |
-| `idt` | 🚧 | Таблица прерываний, обработчики |
-| `pmm` | ⬜ | Физическая память, bitmap-аллокатор |
-| `shell` | ⬜ | Интерактивная командная строка |
+| `boot` | ✅ | Загрузка ядра через bootloader |
+| `vga` | ✅ | Вывод текста напрямую в видеопамять |
+| `keyboard` | 🚧 | Работа с PS/2 клавиатурой |
+| `gdt` | 🚧 | Таблица сегментов |
+| `idt` | ⬜ | Прерывания CPU |
+| `memory` | ⬜ | Управление памятью |
+| `shell` | ⬜ | Своя командная строка |
 
 ---
 
-## Запуск за 30 секунд
+# Запуск
+
+## Сборка
 
 ```bash
 git clone https://github.com/ТВОЙ_НИК/FoxOS
 cd FoxOS
-make run
-```
 
-Откроется QEMU. Нажми `Esc` для выхода.
-
-<details>
-<summary><b>Ручная сборка ISO</b></summary>
-
-```bash
-zig build -Drelease-safe
-make iso
-qemu-system-x86_64 -cdrom foxos.iso -serial stdio
-```
-
-</details>
-
----
-
-## Архитектура
-
-```mermaid
-graph TD
-    A[Limine Bootloader] --> B[Kernel Entry]
-    B --> C[VGA Driver]
-    B --> D[IDT / IRQ]
-    D --> E[Keyboard]
-    D --> F[Timer]
-    B --> G[Memory Manager]
-    G --> H[Shell]
-    H --> I[Userland]
-```
-
----
-
-## Roadmap
-
-```
-v0.1  ──  экран + ввод          ✅  готово
-v0.2  ──  прерывания + таймер   🚧  сейчас
-v0.3  ──  память + аллокатор    ⬜  дальше
-v0.4  ──  shell + команды       ⬜
-v1.0  ──  процессы + ФС         ⬜  когда-нибудь
-```
-
----
-
-## Участие
-
-Проект живой. Ошибки, идеи, код — всё сюда:
-
-- 🐛 **Баг** → [Issues](../../issues)
-- 💡 **Идея** → [Discussions](../../discussions)
-- 💬 **Чат** → [Discord](https://discord.gg/ТВОЯ_ССЫЛКА)
-- 🔧 **Код** → форк → ветка → PR
-
-Перед PR: `zig fmt .` и проверь, что `make run` не падает.
-
----
-
-<div align="center">
-
-<br />
-
-**FoxOS** · сделано на Zig, QEMU и упрямстве
-
-[⬆ наверх](#)
-
-</div>
+make
